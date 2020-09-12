@@ -145,8 +145,16 @@ namespace SDCarGarage
         {
             if (vehicle.isDead || vehicle.isDrowned || vehicle.isExploded || vehicle.health < Convert.ToUInt16(((float)vehicle.asset.healthMax / 100) * Instance.Configuration.Instance.brokenhp) || vehicle.isUnderwater)
             {
-                VehicleManager.sendVehicleHealth(vehicle, Convert.ToUInt16(((float)vehicle.asset.healthMax / 100) * Instance.Configuration.Instance.brokenhp));
-                VehicleManager.sendVehicleBatteryCharge(vehicle, 0);
+                VehicleManager.instance.channel.send("tellVehicleHealth", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                {
+                        (object) vehicle.instanceID,
+                        (object) Convert.ToUInt16(((float)vehicle.asset.healthMax / 100) * Instance.Configuration.Instance.brokenhp)
+                });
+                VehicleManager.instance.channel.send("tellVehicleBatteryCharge", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                {
+                        (object) vehicle.instanceID,
+                        (object) 0
+                });
             }
             UnturnedPlayer UP = UnturnedPlayer.FromPlayer(player);
             PlayerComponent component = player.GetComponent<PlayerComponent>();
@@ -189,19 +197,35 @@ namespace SDCarGarage
             PlayerComponent component = player.GetComponent<PlayerComponent>();
             if (vehicle.isDead || vehicle.isDrowned || vehicle.isExploded || vehicle.health < Convert.ToUInt16(((float)vehicle.asset.healthMax / 100) * Instance.Configuration.Instance.brokenhp) || vehicle.isUnderwater)
             {
-                VehicleManager.sendVehicleHealth(vehicle, Convert.ToUInt16(vehicle.asset.healthMax / 5));
-                VehicleManager.sendVehicleBatteryCharge(vehicle, 0);
+                VehicleManager.instance.channel.send("tellVehicleHealth", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                {
+                        (object) vehicle.instanceID,
+                        (object) Convert.ToUInt16(((float)vehicle.asset.healthMax / 100) * Instance.Configuration.Instance.brokenhp)
+                });
+                VehicleManager.instance.channel.send("tellVehicleBatteryCharge", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                {
+                        (object) vehicle.instanceID,
+                        (object) 0
+                });
             }
 
         }
 
         public void OnVehDamage(Steamworks.CSteamID instigatorSteamID, InteractableVehicle vehicle, ref ushort pendingTotalDamage, ref bool canRepair, ref bool shouldAllow, EDamageOrigin damageOrigin)
         {
-            if (vehicle.health < Convert.ToUInt16(vehicle.asset.healthMax / 5))
+            if (vehicle.health < Convert.ToUInt16(((float)vehicle.asset.healthMax / 100) * Instance.Configuration.Instance.brokenhp))
             {
-                VehicleManager.sendVehicleHealth(vehicle, Convert.ToUInt16(((float)vehicle.asset.healthMax / 100) * Instance.Configuration.Instance.brokenhp));
-                VehicleManager.sendVehicleBatteryCharge(vehicle, 0);
                 shouldAllow = false;
+                VehicleManager.instance.channel.send("tellVehicleHealth", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                {
+                        (object) vehicle.instanceID,
+                        (object) Convert.ToUInt16(((float)vehicle.asset.healthMax / 100) * Instance.Configuration.Instance.brokenhp)
+                });
+                VehicleManager.instance.channel.send("tellVehicleBatteryCharge", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                {
+                        (object) vehicle.instanceID,
+                        (object) 0
+                });
             }
         }
 
