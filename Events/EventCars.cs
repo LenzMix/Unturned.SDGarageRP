@@ -132,7 +132,7 @@ namespace SDCarGarage.Events
                         foreach (Config.Coordinate i2 in Plugin.Instance.Configuration.Instance.mechanic)
                         {
                             Vector3 newmehpos = new Vector3(i2.x, i2.y, i2.z);
-                            if (Vector3.Distance(carpos, mehpos) > Vector3.Distance(carpos, newmehpos))
+                            if (Vector3.Distance(carpos, mehpos) > Vector3.Distance(carpos, newmehpos) || carpos == mehpos)
                             {
                                 mehpos = newmehpos;
                             }
