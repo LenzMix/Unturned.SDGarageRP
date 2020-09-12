@@ -140,9 +140,17 @@ namespace SDCarGarage.Events
                     i.x = mehpos.x;
                     i.y = mehpos.y;
                     i.z = mehpos.z;
+                    MyCar.tellBatteryCharge(i.Battery);
+                    MyCar.tellHealth(i.Health);
+                    MyCar.tellFuel(i.Gas);
+                    MyCar.health = i.Health;
+                    MyCar.fuel = i.Gas;
+                    MyCar.batteryCharge = i.Battery;
+                    MyCar.init();
                     VehicleManager.sendVehicleHealth(MyCar, i.Health);
                     VehicleManager.sendVehicleBatteryCharge(MyCar, i.Battery);
                     VehicleManager.sendVehicleFuel(MyCar, i.Gas);
+                    
                     i._isActive = true;
                     UnturnedChat.Say(player, Plugin.Instance.Translate("vehevac", new object[] { Convert.ToString(i.name) }), Color.yellow);
                     UnturnedChat.Say(player, Plugin.Instance.Translate("vehcoord", new object[0]), Color.yellow);
@@ -162,10 +170,17 @@ namespace SDCarGarage.Events
                 if (i.id == id)
                 {
                     InteractableVehicle MyCar = VehicleManager.spawnLockedVehicleForPlayerV2(i.IDcar, new Vector3(i.x, i.y + 3, i.z), new Quaternion(i.rx, i.ry, i.rz, i.rw), player.Player);
+                    MyCar.tellBatteryCharge(i.Battery);
+                    MyCar.tellHealth(i.Health);
+                    MyCar.tellFuel(i.Gas);
+                    MyCar.health = i.Health;
+                    MyCar.fuel = i.Gas;
+                    MyCar.batteryCharge = i.Battery;
                     VehicleManager.sendVehicleHealth(MyCar, i.Health);
                     VehicleManager.sendVehicleBatteryCharge(MyCar, i.Battery);
                     VehicleManager.sendVehicleFuel(MyCar, i.Gas);
                     i._isActive = true;
+                    MyCar.init();
                     UnturnedChat.Say(player, Plugin.Instance.Translate("vehspawn", new object[] { Convert.ToString(i.name) }), Color.yellow);
                     UnturnedChat.Say(player, Plugin.Instance.Translate("vehcoord", new object[0]), Color.yellow);
                     player.Player.quests.replicateSetMarker(true, MyCar.transform.position, Plugin.Instance.Translate("marker", new object[0]));
@@ -184,12 +199,19 @@ namespace SDCarGarage.Events
                 if (i.id == id)
                 {
                     InteractableVehicle MyCar = VehicleManager.spawnLockedVehicleForPlayerV2(i.IDcar, new Vector3(player.Position.x, player.Position.y + 3, player.Position.z), new Quaternion(i.rx, i.ry, i.rz, i.rw), player.Player);
+                    MyCar.tellBatteryCharge(i.Battery);
+                    MyCar.tellHealth(i.Health);
+                    MyCar.tellFuel(i.Gas);
+                    MyCar.health = i.Health;
+                    MyCar.fuel = i.Gas;
+                    MyCar.batteryCharge = i.Battery;
                     VehicleManager.sendVehicleHealth(MyCar, i.Health);
                     VehicleManager.sendVehicleBatteryCharge(MyCar, i.Battery);
                     VehicleManager.sendVehicleFuel(MyCar, i.Gas);
                     i.x = player.Position.x;
                     i.y = player.Position.y;
                     i.z = player.Position.z;
+                    MyCar.init();
                     i._isActive = true;
                     UnturnedChat.Say(player, Plugin.Instance.Translate("vehspawn", new object[] { Convert.ToString(i.name) }), Color.yellow);
                     component.ActiveCar = MyCar.instanceID;

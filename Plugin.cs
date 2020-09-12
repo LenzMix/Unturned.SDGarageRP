@@ -49,7 +49,7 @@ namespace SDCarGarage
                 translationList.Add("successunlock", "[ТС System] You open your car!");
                 translationList.Add("adminsuccess", "[ТС System] Admin command was success");
                 translationList.Add("list1", "[ТС System] Your cars:");
-                translationList.Add("list2", "ID: {0} | Name: {1} | Car ID: {2}");
+                translationList.Add("list2", "ID: {0} | Name: {2} | Car ID: {1}");
                 return translationList;
             }
         }
@@ -145,7 +145,7 @@ namespace SDCarGarage
         {
             if (vehicle.isDead || vehicle.isDrowned || vehicle.isExploded || vehicle.health < Convert.ToUInt16(((float)vehicle.asset.healthMax / 100) * Instance.Configuration.Instance.brokenhp) || vehicle.isUnderwater)
             {
-                VehicleManager.sendVehicleHealth(vehicle, Convert.ToUInt16(vehicle.asset.healthMax / 5));
+                VehicleManager.sendVehicleHealth(vehicle, Convert.ToUInt16(((float)vehicle.asset.healthMax / 100) * Instance.Configuration.Instance.brokenhp));
                 VehicleManager.sendVehicleBatteryCharge(vehicle, 0);
             }
             UnturnedPlayer UP = UnturnedPlayer.FromPlayer(player);
