@@ -77,11 +77,13 @@ namespace SDCarGarage
                 {
                     Plugin.Instance.Configuration.Instance.mechanic.Add(new Config.Coordinate() { x = player.Position.x, y = player.Position.y + 3, z = player.Position.z });
                     UnturnedChat.Say(player, Plugin.Instance.Translate("adminsuccess", new object[0]), Color.yellow);
+                    Plugin.Instance.Configuration.Save();
                 }
                 else if (command[0] == "clearmeh")
                 {
                     Plugin.Instance.Configuration.Instance.mechanic.Clear();
                     UnturnedChat.Say(player, Plugin.Instance.Translate("adminsuccess", new object[0]), Color.yellow);
+                    Plugin.Instance.Configuration.Save();
                 }
 
             }
