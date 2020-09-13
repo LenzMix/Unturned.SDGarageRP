@@ -183,9 +183,6 @@ namespace SDCarGarage
                         if (component.ActiveCar != 0)
                         {
                             InteractableVehicle vehicle = VehicleManager.getVehicle(component.ActiveCar);
-                            if (vehicle.isDead || vehicle.isDrowned || vehicle.isExploded || vehicle.health < Convert.ToUInt16(((float)vehicle.asset.healthMax / 100) * Plugin.Instance.Configuration.Instance.brokenhp) || vehicle.isUnderwater)
-                            {
-
                                 if (player.Experience >= Plugin.Instance.Configuration.Instance.costfix)
                                 {
                                     player.Experience = player.Experience - (uint)Plugin.Instance.Configuration.Instance.costfix;
@@ -195,17 +192,27 @@ namespace SDCarGarage
                                     VehicleManager.sendVehicleFuel(vehicle, vehicle.asset.fuelMax);
                                     VehicleManager.sendVehicleHealth(vehicle, vehicle.asset.healthMax);
                                     VehicleManager.sendVehicleBatteryCharge(vehicle, 10000);
+                                    VehicleManager.instance.channel.send("tellVehicleHealth", ESteamCall.ALL, ESteamPacket.UPDATE_RELIABLE_BUFFER, new object[2]
+                                    {
+                                        (object) vehicle.instanceID,
+                                        (object) vehicle.asset.healthMax
+                                    });
+                                    VehicleManager.instance.channel.send("tellVehicleFuel", ESteamCall.ALL, ESteamPacket.UPDATE_RELIABLE_BUFFER, new object[2]
+                                    {
+                                        (object) vehicle.instanceID,
+                                        (object) vehicle.asset.fuelMax
+                                    });
+                                    VehicleManager.instance.channel.send("tellVehicleBatteryCharge", ESteamCall.ALL, ESteamPacket.UPDATE_RELIABLE_BUFFER, new object[2]
+                                    {
+                                        (object) vehicle.instanceID,
+                                        (object) 10000
+                                    });
+                                    vehicle.updateVehicle();
                                 }
                                 else
                                 {
                                     UnturnedChat.Say(player, Plugin.Instance.Translate("errorcost", new object[0]), Color.yellow);
                                 }
-
-                            }
-                            else
-                            {
-                                UnturnedChat.Say(player, Plugin.Instance.Translate("errorevacuation", new object[0]), Color.yellow);
-                            }
                         }
                         else
                         {

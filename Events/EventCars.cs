@@ -142,21 +142,25 @@ namespace SDCarGarage.Events
                     i.x = mehpos.x;
                     i.y = mehpos.y;
                     i.z = mehpos.z;
-                    VehicleManager.instance.channel.send("tellVehicleHealth", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                    VehicleManager.sendVehicleHealth(MyCar, i.Health);
+                    VehicleManager.sendVehicleFuel(MyCar, i.Gas);
+                    VehicleManager.sendVehicleBatteryCharge(MyCar, i.Battery);
+                    VehicleManager.instance.channel.send("tellVehicleHealth", ESteamCall.ALL, ESteamPacket.UPDATE_RELIABLE_BUFFER, new object[2]
                     {
                         (object) MyCar.instanceID,
                         (object) i.Health
                     });
-                    VehicleManager.instance.channel.send("tellVehicleFuel", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                    VehicleManager.instance.channel.send("tellVehicleFuel", ESteamCall.ALL, ESteamPacket.UPDATE_RELIABLE_BUFFER, new object[2]
                     {
                         (object) MyCar.instanceID,
                         (object) i.Gas
                     });
-                    VehicleManager.instance.channel.send("tellVehicleBatteryCharge", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                    VehicleManager.instance.channel.send("tellVehicleBatteryCharge", ESteamCall.ALL, ESteamPacket.UPDATE_RELIABLE_BUFFER, new object[2]
                     {
                         (object) MyCar.instanceID,
                         (object) i.Battery
                     });
+                    MyCar.updateVehicle();
                     i._isActive = true;
                     UnturnedChat.Say(player, Plugin.Instance.Translate("vehevac", new object[] { Convert.ToString(i.name) }), Color.yellow);
                     UnturnedChat.Say(player, Plugin.Instance.Translate("vehcoord", new object[0]), Color.yellow);
@@ -176,23 +180,26 @@ namespace SDCarGarage.Events
                 if (i.id == id)
                 {
                     InteractableVehicle MyCar = VehicleManager.spawnLockedVehicleForPlayerV2(i.IDcar, new Vector3(i.x, i.y + 3, i.z), new Quaternion(i.rx, i.ry, i.rz, i.rw), player.Player);
-                    VehicleManager.instance.channel.send("tellVehicleHealth", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                    VehicleManager.sendVehicleHealth(MyCar, i.Health);
+                    VehicleManager.sendVehicleFuel(MyCar, i.Gas);
+                    VehicleManager.sendVehicleBatteryCharge(MyCar, i.Battery);
+                    VehicleManager.instance.channel.send("tellVehicleHealth", ESteamCall.ALL, ESteamPacket.UPDATE_RELIABLE_BUFFER, new object[2]
                     {
                         (object) MyCar.instanceID,
                         (object) i.Health
                     });
-                    VehicleManager.instance.channel.send("tellVehicleFuel", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                    VehicleManager.instance.channel.send("tellVehicleFuel", ESteamCall.ALL, ESteamPacket.UPDATE_RELIABLE_BUFFER, new object[2]
                     {
                         (object) MyCar.instanceID,
                         (object) i.Gas
                     });
-                    VehicleManager.instance.channel.send("tellVehicleBatteryCharge", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                    VehicleManager.instance.channel.send("tellVehicleBatteryCharge", ESteamCall.ALL, ESteamPacket.UPDATE_RELIABLE_BUFFER, new object[2]
                     {
                         (object) MyCar.instanceID,
                         (object) i.Battery
                     });
+                    MyCar.updateVehicle();
                     i._isActive = true;
-                    MyCar.init();
                     UnturnedChat.Say(player, Plugin.Instance.Translate("vehspawn", new object[] { Convert.ToString(i.name) }), Color.yellow);
                     UnturnedChat.Say(player, Plugin.Instance.Translate("vehcoord", new object[0]), Color.yellow);
                     player.Player.quests.replicateSetMarker(true, MyCar.transform.position, Plugin.Instance.Translate("marker", new object[0]));
@@ -211,25 +218,28 @@ namespace SDCarGarage.Events
                 if (i.id == id)
                 {
                     InteractableVehicle MyCar = VehicleManager.spawnLockedVehicleForPlayerV2(i.IDcar, new Vector3(player.Position.x, player.Position.y + 3, player.Position.z), new Quaternion(i.rx, i.ry, i.rz, i.rw), player.Player);
-                    VehicleManager.instance.channel.send("tellVehicleHealth", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                    VehicleManager.sendVehicleHealth(MyCar, i.Health);
+                    VehicleManager.sendVehicleFuel(MyCar, i.Gas);
+                    VehicleManager.sendVehicleBatteryCharge(MyCar, i.Battery);
+                    VehicleManager.instance.channel.send("tellVehicleHealth", ESteamCall.ALL, ESteamPacket.UPDATE_RELIABLE_BUFFER, new object[2]
                     {
                         (object) MyCar.instanceID,
                         (object) i.Health
                     });
-                    VehicleManager.instance.channel.send("tellVehicleFuel", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                    VehicleManager.instance.channel.send("tellVehicleFuel", ESteamCall.ALL, ESteamPacket.UPDATE_RELIABLE_BUFFER, new object[2]
                     {
                         (object) MyCar.instanceID,
                         (object) i.Gas
                     });
-                    VehicleManager.instance.channel.send("tellVehicleBatteryCharge", ESteamCall.ALL, ESteamPacket.UPDATE_UNRELIABLE_BUFFER, new object[2]
+                    VehicleManager.instance.channel.send("tellVehicleBatteryCharge", ESteamCall.ALL, ESteamPacket.UPDATE_RELIABLE_BUFFER, new object[2]
                     {
                         (object) MyCar.instanceID,
                         (object) i.Battery
                     });
+                    MyCar.updateVehicle();
                     i.x = player.Position.x;
                     i.y = player.Position.y;
                     i.z = player.Position.z;
-                    MyCar.init();
                     i._isActive = true;
                     UnturnedChat.Say(player, Plugin.Instance.Translate("vehspawn", new object[] { Convert.ToString(i.name) }), Color.yellow);
                     component.ActiveCar = MyCar.instanceID;
